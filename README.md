@@ -1,6 +1,14 @@
 # Breakout Game
 
-This is my version of the classic Atari game Breakout, recreated using Python and Turtle Graphics.
+My version of the classic arcade game Breakout, built with Python's built-in `turtle` graphics module. It was the Day 86 portfolio project of the *100 Days of Code: The Complete Python Pro Bootcamp* course.
+
+## Run it
+
+Needs Python 3 with Tkinter (included with the python.org installers). There are no other dependencies.
+
+```bash
+python3 main.py
+```
 
 ## How to Play
 
@@ -13,7 +21,7 @@ This is my version of the classic Atari game Breakout, recreated using Python an
 - You have three lives to complete the objective. You will lose a life each time the ball passes the paddle.
 - Have fun!
 
-## Future Improvments 
+## Future Improvements
 - Update the BlockManager class to create two rows of blocks for each color instead of a single row. 
 - Ability to restart the game without restarting the app when the game ends.
 - Ability to enter user_name and then save the score to CSV file and display leadership board at the beginning or end of the game. 

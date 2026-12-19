@@ -19,19 +19,13 @@ class Ball(Turtle):
         self.moving = False
 
     def move(self):
-        if self.moving == True:
+        if self.moving:
             new_x = self.xcor() + self.x_move
             new_y = self.ycor() + self.y_move
             self.goto(new_x, new_y)
 
     def turn_on_movement(self):
         self.moving = True
-
-    def go_left(self):
-        if not self.moving:
-            distance = 35
-            new_x = self.xcor() - distance
-            self.goto(new_x, self.ycor())
 
     def bounce_x(self):
         self.x_move *= -1  # this is reversing the direction
@@ -56,21 +50,22 @@ class Ball(Turtle):
             self.y_move += speed
 
     def detect_hits(self, block_color):
+        """Record a brick hit and speed up when a milestone is reached.
+
+        The ball speeds up after the 4th and 8th hit, and on the first hit
+        of an orange brick and of a red brick. Returns True if it sped up.
+        """
         self.hits += 1
+        if block_color == 'Orange':
+            self.orange_hits += 1
+        elif block_color == 'Red':
+            self.red_hits += 1
 
-        # Increase speed after 4 and 8 hits
-        if self.hits == 4:
+        milestone = (
+            self.hits in (4, 8)
+            or (block_color == 'Orange' and self.orange_hits == 1)
+            or (block_color == 'Red' and self.red_hits == 1)
+        )
+        if milestone:
             self.speed_increase()
-            return True
-
-        elif self.hits == 8:
-            self.speed_increase()
-            return True
-
-        # Increase speed after collision with orange and red bricks
-        if self.orange_hits == 0 and block_color == 'Orange':
-            self.speed_increase()
-            return True
-        elif self.red_hits == 0 and block_color == 'Red':
-            self.speed_increase()
-            return True
+        return milestone

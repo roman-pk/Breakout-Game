@@ -1,5 +1,6 @@
 from turtle import Turtle
 
+
 class ScoreBoard(Turtle):
 
     def __init__(self):
@@ -20,27 +21,26 @@ class ScoreBoard(Turtle):
         self.goto(-500, 310)
         self.pendown()
         self.pensize(10)
-        self.goto(500,310)
+        self.goto(500, 310)
         self.penup()
 
     def increase_score(self, points):
-        self.score +=points
+        self.score += points
         self.update_scoreboard()
 
     def lower_lives(self):
         self.lives -= 1
         self.update_scoreboard()
 
-    def increase_speed(self, bool):
-        if bool == True:
+    def increase_speed(self, sped_up):
+        if sped_up:
             self.speed += 1
             self.update_scoreboard()
 
-
     def game_over(self):
         self.goto(0, 0)
-        self.write(f"GAME OVER", align='center', font=("Courier", 60, "normal"))
+        self.write("GAME OVER", align='center', font=("Courier", 60, "normal"))
 
     def you_won(self):
         self.goto(0, 0)
-        self.write(f"YOU WON", align='center', font=("Courier", 60, "normal"))
+        self.write("YOU WON", align='center', font=("Courier", 60, "normal"))
